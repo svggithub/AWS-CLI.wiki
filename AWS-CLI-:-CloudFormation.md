@@ -8,3 +8,7 @@
     --template-file templates/aws/cloudformation/account-buckets.yaml \
     --parameter-overrides \
         pProjectName=$PROJECT_NAME`
+
+#AWS CF Stack Status Complete or not Check 
+
+`aws cloudformation describe-stacks --stack-name $BUCKET_STACK | jq -r '.Stacks[].StackStatus'`
