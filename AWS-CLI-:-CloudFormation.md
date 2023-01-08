@@ -26,7 +26,29 @@
 
 > | jq -r '.Stacks[].StackName'
 
-> | jq -r '.Stacks[].StackChangeSetId'
+> | jq -r '.Stacks[].ChangeSetId'
+
+> | jq -r '.Stacks[].Description'
+
+> | jq -r '.Stacks[].Parameters'
+
+> | jq -r '.Stacks[].CreationTime'
+
+> | jq -r '.Stacks[].LastUpdatedTime'
+
+> | jq -r '.Stacks[].Tags'
+
+> | jq -r '.Stacks[].DisableRoleBack'
+
+> | jq -r '.Stacks[].NotificationARNs'
+
+> | jq -r '.Stacks[].RollbackConfiguration'
+
+> | jq -r '.Stacks[].EnableterminationProtection'
+
+> | jq -r '.Stacks[].DriftInformation'
+
+
 
 
 
