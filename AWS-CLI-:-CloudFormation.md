@@ -2,20 +2,21 @@
 
 `aws cloudformation describe-stacks | jq -r '.Stacks[].StackName'`
 
-# Enable Termination Protection to A Stack 
-
-`aws cloudformation update-termination-protection --stack-name "$BUCKET_STACK" --enable-termination-protection`
-
-# AWS CF Stack DEPLOY
+# Stack DEPLOY
 
 `aws cloudformation deploy --stack-name "$BUCKET_STACK" \
     --template-file templates/aws/cloudformation/account-buckets.yaml \
     --parameter-overrides \
         pProjectName=$PROJECT_NAME`
 
-#AWS CF Stack Status 
+#Stack Status 
+
+`aws cloudformation describe-stacks --stack-name jenkins-test-jenkins-cluster-buckets | jq -r '.Stacks[].StackStatus'` `
 `aws cloudformation describe-stacks --stack-name $BUCKET_STACK | jq -r '.Stacks[].StackStatus'`
 
-# AWS CF Statk Status FILTERS 
+# Statk Status FILTERS 
 `'stackStatusFilter'  Member must satisfy constraint: [Member must satisfy enum value set: [REVIEW_IN_PROGRESS, CREATE_FAILED, UPDATE_ROLLBACK_FAILED, UPDATE_ROLLBACK_IN_PROGRESS, CREATE_IN_PROGRESS, IMPORT_ROLLBACK_IN_PROGRESS, UPDATE_ROLLBACK_COMPLETE_CLEANUP_IN_PROGRESS, ROLLBACK_IN_PROGRESS, IMPORT_IN_PROGRESS, DELETE_COMPLETE, UPDATE_COMPLETE, UPDATE_IN_PROGRESS, DELETE_FAILED, IMPORT_COMPLETE, UPDATE_FAILED, DELETE_IN_PROGRESS, ROLLBACK_COMPLETE, ROLLBACK_FAILED, IMPORT_ROLLBACK_COMPLETE, UPDATE_COMPLETE_CLEANUP_IN_PROGRESS, CREATE_COMPLETE, IMPORT_ROLLBACK_FAILED, UPDATE_ROLLBACK_COMPLETE]]`
 
+# Enable Termination Protection to A Stack 
+
+`aws cloudformation update-termination-protection --stack-name "$BUCKET_STACK" --enable-termination-protection`
