@@ -1,6 +1,6 @@
 Welcome to the AWS-CLI wiki!
 
-# Get AWS IAM  Account Password Policy
+# Get AWS IAM  Account Password Policy : AWS Console : IAM -> Account Settings -> password policy 
 `aws iam get-account-password-policy` 
 
 `aws iam get-account-password-policy | jq '.PasswordPolicy'`
