@@ -21,8 +21,11 @@
 # describe-stack : Options 
 
 > | jq -r '.Stacks[].StackStatus'
+
 > | jq -r '.Stacks[].StackId'
+
 > | jq -r '.Stacks[].StackName'
+
 > | jq -r '.Stacks[].StackChangeSetId'
 
 
