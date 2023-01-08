@@ -20,11 +20,12 @@ _AWS Console : IAM -> Account Settings -> password policy_
 
 # UPDATE AWS Account IAM password Policy
 
-> > > > `aws iam update-account-password-policy \
-> > > >       --require-uppercase-characters \
-> > > >       --require-lowercase-characters \
-> > > >       --require-numbers \
-> > > >       --require-symbols \
-> > > >       --password-reuse-prevention 12 \
-> > > >       --max-password-age 90 \
-> > > >       --minimum-password-length 14`
+`aws iam update-account-password-policy \
+      --require-uppercase-characters \
+      --require-lowercase-characters \
+      --require-numbers \
+      --require-symbols \
+      --password-reuse-prevention 12 \
+      --max-password-age 90 \
+      --minimum-password-length 14
+`
