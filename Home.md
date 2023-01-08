@@ -5,7 +5,13 @@ Welcome to the AWS-CLI wiki!
 
 `aws iam get-account-password-policy | jq '.PasswordPolicy'`
 
-# Get AWS Caller Identity
+`aws iam get-account-password-policy | jq -r '.PasswordPolicy' | jq -r '.MaxPasswordAge'`
+
+`aws iam get-account-password-policy | jq -r '.PasswordPolicy.MaxPasswordAge'`
+
+# Get AWS Caller Identity/Account ID 
 `aws sts get-caller-identity`
 
 `aws sts get-caller-identity | jq -r '.Account'`
+
+`AWS_ACCOUNT_ID=$(aws sts get-caller-identity | jq -r '.Account')`
