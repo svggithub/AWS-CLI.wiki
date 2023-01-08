@@ -12,6 +12,7 @@
 #Stack Status 
 
 `aws cloudformation describe-stacks --stack-name jenkins-test-jenkins-cluster-buckets | jq -r '.Stacks[].StackStatus'` `
+
 `aws cloudformation describe-stacks --stack-name $BUCKET_STACK | jq -r '.Stacks[].StackStatus'`
 
 # Statk Status FILTERS 
